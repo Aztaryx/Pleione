@@ -3,3 +3,4 @@
 *.jpg binary
 *.jpeg binary
 *.svg text
+*.ico binary

@@ -1,0 +1,34 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pleione
+GenericName=Music Player
+Comment=Compact desktop music player with lyrics and a visualizer
+Exec=python3 "@APPDIR@/pleione_player.py" %F
+Icon=pleione
+Terminal=false
+StartupWMClass=pleione_player.py
+Categories=AudioVideo;Audio;Player;GTK;
+Keywords=music;audio;player;lyrics;visualizer;
+MimeType=audio/mpeg;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-opus+ogg;audio/mp4;audio/x-m4a;audio/aac;audio/wav;audio/x-wav;inode/directory;
+Actions=PlayPause;Next;Previous;Raise;Quit;
+
+[Desktop Action PlayPause]
+Name=Play / Pause
+Exec=python3 "@APPDIR@/pleione_player.py" --play-pause
+
+[Desktop Action Next]
+Name=Next Track
+Exec=python3 "@APPDIR@/pleione_player.py" --next
+
+[Desktop Action Previous]
+Name=Previous Track
+Exec=python3 "@APPDIR@/pleione_player.py" --previous
+
+[Desktop Action Raise]
+Name=Show Player
+Exec=python3 "@APPDIR@/pleione_player.py" --raise
+
+[Desktop Action Quit]
+Name=Quit
+Exec=python3 "@APPDIR@/pleione_player.py" --quit

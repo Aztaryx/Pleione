@@ -1,5 +1,7 @@
 # Pleione
 
+<p align="center"><img src="assets/pleione-icon.svg" width="128" alt="Pleione logo"></p>
+
 Pleione is a compact GTK 3 desktop music player for Linux, built around a small circular player and an expandable playback bar. It includes a lyric editor, a desktop-audio visualizer, library scanning, MPRIS media-key integration, and optional ReplayGain loudness normalisation.
 
 > **Development status:** pre-release alpha. The P1 code changes have passed the headless regression checks listed below, but live GStreamer playback, MPRIS, drag-and-drop, and compositor behaviour still need verification on a real desktop. See [the P1 implementation notes](docs/P1_IMPLEMENTATION.md), [roadmap](docs/ROADMAP.md), and [first public release checklist](RELEASE_CHECKLIST.md).
@@ -73,6 +75,22 @@ python3 pleione_ring.py          # listen to desktop output
 python3 pleione_ring.py --demo   # animated demo without audio capture
 ```
 
+## Install as an app
+
+To get a "Pleione" entry in your app menu, with the icon and right-click actions for play/pause, next, previous, show and quit:
+
+```sh
+./install.sh
+```
+
+This writes a `.desktop` file and icons under `~/.local/share` and needs no root. The player still runs from this folder, so if you move it, run `./install.sh` again from the new location. To remove the menu entry and icons:
+
+```sh
+./install.sh --uninstall
+```
+
+The menu entry also registers Pleione for common audio types, so it can be picked from a file manager's "Open with" list.
+
 ## User data
 
 Pleione keeps application data outside the source tree:
@@ -114,4 +132,4 @@ The automated headless checks are not a substitute for listening tests. Before a
 
 ## License
 
-No project-wide license has been selected yet. See [LICENSE-STATUS.md](LICENSE-STATUS.md) before redistributing or presenting this repository as open-source software. The adapted visualizer code in `pleione_ring.py` retains its upstream osu! MIT notice; that notice applies to the identified third-party-derived code, not automatically to the rest of Pleione.
+Pleione is released under the [MIT License](LICENSE). The adapted visualizer code in `pleione_ring.py` is also MIT and keeps its upstream osu! copyright notice; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,10 +1,10 @@
 # First public release checklist
 
-This tree is prepared for Git, but it is not yet a fully licensed or desktop-verified public release.
+This tree is MIT-licensed and prepared for Git, but it is not yet a desktop-verified release.
 
 ## Before making the repository public
 
-- [ ] Choose a project-wide license and add its text as `LICENSE` (see `LICENSE-STATUS.md`).
+- [x] Choose a project-wide license and add its text as `LICENSE` (MIT).
 - [ ] Confirm the right to publish all original source files and preserve third-party notices.
 - [ ] Review the README's platform scope, dependencies, data locations, and feature descriptions.
 - [ ] Check the staged diff for personal music metadata, lyric files, drafts, local configuration, logs, credentials, and private paths.
