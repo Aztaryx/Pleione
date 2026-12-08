@@ -457,6 +457,18 @@ class SettingsWindow(Gtk.Window):
             self.add_row("General", label, box, hint)
             return box
         check("shuffle", "Shuffle")
+        monitor = Gtk.CheckButton(halign=Gtk.Align.END)
+        monitor.set_active(bool(s.get("audio_monitor", False)))
+        monitor.connect("toggled", lambda w: None if self.loading else
+                        app.set_audio_monitor(w.get_active()))
+
+        def refresh_monitor():
+            self.loading = True
+            monitor.set_active(bool(s.get("audio_monitor", False)))
+            self.loading = False
+        self.updaters["General"].append(refresh_monitor)
+        self.add_row("General", "Desktop audio visualizer", monitor,
+                     "Capture system output for the ring visualizer. Off by default.")
         repeat = Gtk.ComboBoxText()
         for value, text in (("off", "Off"), ("all", "All"), ("one", "One song")):
             repeat.append(value, text)

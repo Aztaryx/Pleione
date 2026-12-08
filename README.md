@@ -13,12 +13,12 @@ Pleione is a compact GTK 3 desktop music player for Linux, built around a small 
 - Gapless playback, shuffle history, repeat modes, and pitch-preserving tempo adjustment.
 - Optional ReplayGain track/album normalisation, when the required GStreamer elements are installed.
 - LRC lyrics display and editing, sidecar lyrics, embedded timed lyrics, and recoverable editor drafts.
-- Desktop visualizer that listens to the system's output monitor, not the microphone.
+- Optional desktop-audio visualizer that listens to the system's output monitor, not the microphone.
 - MPRIS media controls and opening audio files or folders from the command line.
 
 ## Platform and scope
 
-The current implementation targets a Linux desktop session with GTK 3 and a compositing X11 window manager. Wayland support, distro packages, and accessibility work are not currently included. The ring visualizer captures system output through PulseAudio's monitor interface; it is not a microphone visualizer. PipeWire users need a PulseAudio-compatible service and the `parec` utility.
+The current implementation targets a Linux desktop session with GTK 3 and a compositing X11 window manager. Wayland support, distro packages, and accessibility work are not currently included. The ring visualizer can capture system output through PulseAudio's monitor interface; it is not a microphone visualizer. Capture is off by default and can be enabled in Settings under Playback. PipeWire users need a PulseAudio-compatible service and the `parec` utility.
 
 The project is currently a flat source tree, not an installable Python package. Keep the Python modules together and launch the player from this directory.
 

@@ -58,6 +58,11 @@ try:
     check("ReplayGain config values validated",
           cleaned, {"replaygain": True, "rg_preamp": 12.0, "rg_fallback": -12.0})
     check("invalid ReplayGain mode reported", any("rg_mode" in item for item in issues), True)
+    monitor, issues = player.clean_settings({"audio_monitor": True}, {"audio_monitor": False})
+    check("desktop-audio monitor setting loads", monitor, {"audio_monitor": True})
+    monitor, issues = player.clean_settings({"audio_monitor": "yes"}, {"audio_monitor": False})
+    check("invalid desktop-audio monitor setting uses default",
+          (monitor, bool(issues)), ({}, True))
 
     cache_path = os.path.join(root, "tags.json")
     cache = {audio: {"title": "The Song", "lyrics": "[00:01.00]line", "mtime": 123.0}}
@@ -117,6 +122,33 @@ try:
               (False, "filter-False"))
     finally:
         helper.have_replaygain, helper.make_audio_filter, helper.configure_replaygain = old_have, old_make, old_config
+
+    # Desktop-output capture can be enabled and stopped without restarting playback.
+    class FakeAudio:
+        def __init__(self):
+            self.closed = False
+        def close(self):
+            self.closed = True
+
+    app = player.App.__new__(player.App)
+    app.s, app.audio = {"audio_monitor": False}, None
+    app.save = lambda: None
+    old_system_audio = player.pr.SystemAudio
+    created = []
+    try:
+        player.pr.SystemAudio = lambda: created.append(FakeAudio()) or created[-1]
+        app.set_audio_monitor(True)
+        first = app.audio
+        app.set_audio_monitor(False)
+        check("desktop-audio capture toggle starts and closes monitor",
+              (app.s["audio_monitor"], first.closed, app.audio), (False, True, None))
+        app.set_audio_monitor(True)
+        check("desktop-audio capture can be re-enabled",
+              (app.s["audio_monitor"], app.audio is created[-1], len(created)), (True, True, 2))
+    finally:
+        if app.audio:
+            app.audio.close()
+        player.pr.SystemAudio = old_system_audio
 finally:
     import shutil
     shutil.rmtree(root, ignore_errors=True)
