@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and tooling
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Editor / operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local Pleione state or accidental exports
+pleione-player/
+config.json
+config.json.bad
+*.log
+
+# Pleione library data (never commit a personal library's metadata/cache)
+pleione.json
+tags.json
+drafts/
+*.tmp
