@@ -670,6 +670,7 @@ SETTING_RULES = {
     "volume": ("num", 0.0, 1.0), "gain": ("num", 0.1, 6.0), "size": ("num", 0.4, 2.5),
     "lyric_hold": ("num", 1, 60), "tap_delay": ("num", 0, 500), "last_pos": ("num", 0.0, 1e7),
     "shuffle": ("bool",), "keep_open": ("bool",), "resume": ("bool",), "gapless": ("bool",),
+    "audio_monitor": ("bool",),
     "repeat": ("choice", ("off", "all", "one")), "extended_limits": ("bool",),
     "replaygain": ("bool",), "rg_mode": ("choice", ("track", "album")),
     "rg_preamp": ("num", -12.0, 12.0), "rg_fallback": ("num", -12.0, 12.0),
@@ -1257,7 +1258,8 @@ class App:
                   or os.path.expanduser("~/Music"),
                   "volume": 0.8, "shuffle": False, "repeat": "all", "gain": 1.0,
                   "keep_open": False, "lyric_hold": 5, "size": 1.0,
-                  "resume": True, "gapless": True, "replaygain": False, "rg_mode": "track",
+                  "resume": True, "gapless": True, "audio_monitor": False,
+                  "replaygain": False, "rg_mode": "track",
                   "rg_preamp": 0.0, "rg_fallback": 0.0,
                   "last_track": "", "last_pos": 0.0, "tap_delay": 100}
         saved, problems = {}, []
@@ -1325,11 +1327,8 @@ class App:
         self.player = Player(self.s, sink, self.tag_cache)
         self.ring = pr.RingVisualizer()
         self.audio = None
-        if listen:
-            try:
-                self.audio = pr.SystemAudio()
-            except FileNotFoundError:
-                print("Ring is off: sudo apt install pulseaudio-utils", file=sys.stderr)
+        if listen and self.s["audio_monitor"]:
+            self.start_audio_monitor()
         self.circle_lamp = LavaLamp(circular=True)
         self.bar_lamp = LavaLamp(circular=False)
         self.palette_colors = []
@@ -2721,6 +2720,22 @@ class App:
         elif state[1]:
             add(CX - PEEK_REACH - 36, CY - 36, PEEK_REACH + 36, 72)
         self.win.input_shape_combine_region(region)
+
+    def start_audio_monitor(self):
+        try:
+            self.audio = pr.SystemAudio()
+        except FileNotFoundError:
+            print("Ring is off: sudo apt install pulseaudio-utils", file=sys.stderr)
+
+    def set_audio_monitor(self, enabled):
+        self.s["audio_monitor"] = bool(enabled)
+        if self.s["audio_monitor"]:
+            if self.audio is None:
+                self.start_audio_monitor()
+        elif self.audio is not None:
+            self.audio.close()
+            self.audio = None
+        self.save()
 
     def tick(self):
         now = self.now()
